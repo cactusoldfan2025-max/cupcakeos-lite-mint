@@ -1,0 +1,23 @@
+name: Build CupcakeOS Lite Mint ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Make script executable
+        run: chmod +x scripts/build-iso.sh
+
+      - name: Run build script
+        run: ./scripts/build-iso.sh
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v3
+        with:
+          name: cupcakeos-lite-mint
+          path: cupcakeos-lite-mint.iso
